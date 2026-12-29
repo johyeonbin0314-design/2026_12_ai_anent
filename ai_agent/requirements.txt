@@ -1,0 +1,49 @@
+# 우기 (Woogi) — 실행 환경 및 설치 안내
+#
+# 이 파일은 사람이 읽는 설치 안내입니다. (pip install -r 용 파일이 아님)
+# 우기의 스크립트는 Python이 아니라 Node.js로 동작합니다.
+# 실제 패키지 목록과 버전은 workspace/01_Daily_Briefing/package.json 이 기준입니다.
+# 작성: 2026-12-29 (KST)
+
+# ─────────────────────────────────────────────
+# 1. 런타임
+# ─────────────────────────────────────────────
+# Node.js >= 20.12   (process.loadEnvFile, util.parseEnv, fetch 사용)
+#   - 동작 확인 버전: Node.js 26.15.0 (Windows 10)
+# npm                (Node.js 설치 시 함께 설치됨)
+
+# ─────────────────────────────────────────────
+# 2. npm 패키지 (위치: workspace/01_Daily_Briefing)
+# ─────────────────────────────────────────────
+imapflow==2.15.0      # 메일 조회 (IMAP, 읽기 전용) / 임시보관함 저장
+mailparser==3.15.5    # 메일 본문·첨부 정보 해석
+nodemailer==10.6.10   # 메일 발송 (SMTP), 임시보관함용 메일 생성
+
+# 설치 방법
+#   cd ai_agent/workspace/01_Daily_Briefing
+#   npm install
+
+# ─────────────────────────────────────────────
+# 3. 설정 파일 (위치: config/, .gitignore로 제외됨)
+# ─────────────────────────────────────────────
+# 값은 이 파일에 적지 않습니다. 변수 이름만 기재합니다.
+#
+# email.env     NAVER_EMAIL, NAVER_PASSWORD, NAVER_IMAP_SERVER,
+#               GOOGLE_EMAIL, GOOGLE_PASSWORD, GOOGLE_IMAP_SERVER,
+#               NOTION_TOKEN, NOTION_DATABASE_ID   (노션 '메일 요약' DB)
+# calendar.env  NOTION_TOKEN, NOTION_DATABASE_ID   (노션 캘린더 DB)
+# briefing.env  NOTION_TOKEN, NOTION_DATABASE_ID   (노션 briefing DB)
+# weather.env   OPENWEATHER_API_KEY
+# api.env       (현재 스크립트에서 사용하지 않음)
+# settings.json (시스템 설정)
+#
+# 주의: email.env, calendar.env, briefing.env는 변수 이름이 같습니다.
+#       스크립트는 한 번에 한 파일만 읽습니다.
+
+# ─────────────────────────────────────────────
+# 4. 외부 서비스
+# ─────────────────────────────────────────────
+# 네이버 메일  IMAP/SMTP 사용 설정 필요
+# 구글 메일    IMAP 사용 설정, 앱 비밀번호 필요
+# Notion API   통합(Integration) 토큰, 각 DB에 통합 연결 필요
+# OpenWeather  API 키 (무료 요금제: 현재 날씨, 5일·3시간 예보)

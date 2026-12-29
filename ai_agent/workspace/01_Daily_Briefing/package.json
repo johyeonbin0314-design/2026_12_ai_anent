@@ -1,0 +1,14 @@
+{
+  "name": "woogi-daily-briefing",
+  "private": true,
+  "type": "module",
+  "description": "우기 데일리 브리핑용 메일 조회 스크립트 (읽기 전용)",
+  "scripts": {
+    "fetch:naver": "node fetch_naver_mail.mjs"
+  },
+  "dependencies": {
+    "imapflow": "^2.15.0",
+    "mailparser": "^3.15.5",
+    "nodemailer": "^10.6.10"
+  }
+}

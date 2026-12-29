@@ -1,0 +1,8 @@
+# Claude Code 개인 설정
+.claude/settings.local.json
+
+# 우기 인증 정보·설정
+ai_agent/config/
+
+# npm 패키지 (모든 폴더)
+node_modules/
